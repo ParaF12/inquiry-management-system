@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# dist is committed so card-free hosts (PythonAnywhere) can serve the SPA without Node
 dist-ssr
 *.local
 

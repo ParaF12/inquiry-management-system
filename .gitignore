@@ -45,3 +45,6 @@ celerybeat.pid
 # ---- OS ----
 .DS_Store
 Thumbs.db
+
+# Committed SPA build (deployed without Node on PythonAnywhere)
+!frontend/dist/
