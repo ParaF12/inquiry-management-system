@@ -1,0 +1,14 @@
+# ---------------------------------------------------------------------------
+# Production dependencies.
+#   pip install -r requirements/production.txt
+# ---------------------------------------------------------------------------
+-r base.txt
+
+# WSGI server
+gunicorn==22.0.0
+
+# Static files
+whitenoise==6.7.0
+
+# Redis cache/session backend
+django-redis==5.4.0

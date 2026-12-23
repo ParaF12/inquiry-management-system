@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec(cat)",
+      "Exec(grep)",
+      "Exec(sed)",
+      "Exec(npm install)"
+    ]
+  }
+}

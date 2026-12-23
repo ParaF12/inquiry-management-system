@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# Development dependencies.
+#   pip install -r requirements/development.txt
+# ---------------------------------------------------------------------------
+-r base.txt
+
+# Code quality
+black==24.4.2
+ruff==0.6.9
+
+# Test coverage
+coverage==7.6.1
+
+# Test runner (Phase 12)
+pytest==8.3.4
+pytest-django==4.9.0
