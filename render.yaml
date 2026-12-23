@@ -1,0 +1,77 @@
+# Render Blueprint — deploys the whole system with one click.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Services:
+#   ims-api  — Django/DRF backend (Gunicorn), free web service
+#   ims-web  — React SPA (Vite build → static site)
+#   ims-db   — Managed PostgreSQL (free tier; Render free DBs expire —
+#              see https://render.com/docs/free#free-postgresql-databases)
+
+services:
+  - type: web
+    name: ims-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements/production.txt
+    # Migrate + collectstatic on every boot keeps deploys self-contained.
+    startCommand: python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DB_ENGINE
+        value: postgresql
+      - key: DB_NAME
+        fromDatabase:
+          name: ims-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: ims-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ims-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: ims-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ims-db
+          property: port
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://ims-web.onrender.com
+      - key: TENANT_RLS_ENABLED
+        value: "False"
+      - key: SECURE_SSL_REDIRECT
+        value: "True"
+
+  - type: web
+    name: ims-web
+    env: static
+    branch: main
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
+    # SPA fallback so client-side routes resolve to index.html.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        value: https://ims-api.onrender.com/api/v1
+
+databases:
+  - name: ims-db
+    plan: free
+    databaseName: ims
+    user: ims
