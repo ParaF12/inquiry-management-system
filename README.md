@@ -9,6 +9,23 @@ RabbitMQ, containerized with Docker.
 
 ---
 
+## Live Demo
+
+The app is deployed publicly at **https://paraf12.pythonanywhere.com**
+
+Demo logins (password for all accounts: `Str0ng!Passw0rd`):
+
+| Email | Role | Portal |
+|---|---|---|
+| `acme.customer@example.com` | Customer | `/portal/` |
+| `acme.agent@example.com` | Support Agent | `/workspace/` |
+| `acme.manager@example.com` | Manager | `/admin/` |
+| `root@example.com` | System Admin | `/admin/` |
+
+API docs: https://paraf12.pythonanywhere.com/api/docs/
+
+---
+
 ## Technology Stack
 
 | Layer | Technology |
